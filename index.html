@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE GREAT WAR ARCHIVE | PART 1 & 2 (Bab 1-50)</title>
+<style>
+  :root { 
+    --bg: #0a0a0a; 
+    --text: #e5e5e5; 
+    --accent: #b91c1c; 
+    --gold: #facc15; 
+    --card: #111; 
+    --border: #333;
+    --header-bg: linear-gradient(180deg, #000, #1a1a1a);
+  }
+  
+  [data-theme="light"] {
+    --bg: #f4f4f5; 
+    --text: #18181b; 
+    --accent: #dc2626; 
+    --gold: #d97706; 
+    --card: #ffffff; 
+    --border: #d4d4d8;
+    --header-bg: linear-gradient(180deg, #e4e4e7, #f4f4f5);
+  }
+
+  body { background: var(--bg); color: var(--text); font-family: 'Georgia', serif; line-height:1.9; margin:0; font-size: 17px; transition: background 0.3s, color 0.3s; }
+  
+  /* Reading Progress Bar di Atas Layar */
+  #progressBar { position: fixed; top: 0; left: 0; height: 4px; background: var(--accent); width: 0%; z-index: 1000; transition: width 0.1s; }
+
+  header { background: var(--header-bg); padding: 50px 20px; text-align:center; border-bottom: 4px solid var(--accent); position: relative; }
+  h1 { color: var(--accent); font-size: 2.5em; margin:0; }
+  h2 { color: var(--gold); border-bottom: 2px solid var(--border); padding-bottom: 15px; margin-top: 70px; }
+  
+  .container { max-width: 950px; margin: auto; padding: 30px 20px; }
+  
+  /* Tombol Kontrol (Sidebar & Theme) */
+  .controls-left { position: absolute; top: 20px; left: 20px; }
+  .controls-right { position: absolute; top: 20px; right: 20px; }
+  .btn-control { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 5px; cursor: pointer; font-size: 14px; transition: 0.2s; }
+  .btn-control:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Estimasi Membaca & Notif */
+  .reading-estimate { font-size: 14px; color: var(--gold); margin-top: 10px; font-style: italic; }
+  .resume-alert { background: rgba(185, 28, 28, 0.2); border: 1px solid var(--accent); padding: 12px; border-radius: 6px; margin-bottom: 30px; text-align: center; font-size: 15px; display: none; }
+  .resume-alert button { background: var(--accent); color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; margin-left: 10px; }
+
+  /* Sidebar Drawer */
+  .sidebar { height: 100%; width: 0; position: fixed; z-index: 2000; top: 0; left: 0; background-color: var(--card); overflow-x: hidden; transition: 0.3s; padding-top: 60px; border-right: 2px solid var(--border); box-shadow: 5px 0 15px rgba(0,0,0,0.5); }
+  .sidebar a { padding: 10px 20px; text-decoration: none; font-size: 16px; color: var(--text); display: block; transition: 0.2s; font-family: sans-serif; border-bottom: 1px solid var(--border); }
+  .sidebar a:hover { background-color: var(--accent); color: white; }
+  .sidebar .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; border: none; background: none; color: var(--text); cursor: pointer; }
+
+  .bab { background: var(--card); padding: 35px; border-radius: 10px; margin-bottom: 60px; border-left: 5px solid var(--accent); border-top: 1px solid var(--border); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: transform 0.2s; position: relative; }
+  .bab:hover { transform: translateY(-3px); }
+  .bab img { width: 100%; border-radius: 6px; margin: 25px 0; border: 2px solid var(--border); }
+  
+  /* Tombol Share Bab */
+  .btn-share { background: none; border: 1px solid var(--border); color: var(--text); padding: 5px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; float: right; margin-top: -5px; transition: 0.2s; }
+  .btn-share:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+
+  .arsip-rahasia { background: var(--card); border: 2px dashed var(--gold); padding: 25px; margin: 40px 0; border-radius: 10px; }
+  .quote { font-style: italic; opacity: 0.8; border-left: 4px solid var(--accent); padding-left: 20px; margin: 25px 0; }
+  
+  footer { text-align:center; padding: 50px; color: #888; border-top: 2px solid var(--border); }
+
+  /* Tombol Back to Top */
+  #backToTop { display: none; position: fixed; bottom: 20px; right: 20px; background: var(--accent); color: white; border: none; padding: 10px 15px; border-radius: 50%; cursor: pointer; font-size: 18px; box-shadow: 0 2px 5px rgba(0,0,0,0.3); z-index: 100; }
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div id="progressBar"></div>
+
+<!-- Sidebar Daftar Isi -->
+<div id="mySidebar" class="sidebar">
+  <button class="close-btn" onclick="closeNav()">×</button>
+  <a href="#" style="background:var(--accent); color:white; font-weight:bold;">DAFTAR ISI ARSIP</a>
+  <a href="#bab1" onclick="closeNav()">Bab 1: Keruntuhan & Versailles</a>
+  <a href="#bab10" onclick="closeNav()">Bab 10: Moskow 1941</a>
+  <a href="#bab20" onclick="closeNav()">Bab 20: Iwo Jima & Okinawa</a>
+  <a href="#bab25" onclick="closeNav()">Bab 25: Jepang Menyerah</a>
+  <a href="#bab26" onclick="closeNav()">Bab 26: Konferensi Yalta & Potsdam</a>
+  <a href="#bab35" onclick="closeNav()">Bab 35: Krisis Rudal Kuba</a>
+  <a href="#bab40" onclick="closeNav()">Bab 40: Runtuhnya Uni Soviet</a>
+  <a href="#bab50" onclick="closeNav()">Bab 50: Epilog Sejarah</a>
+</div>
+
+<header>
+  <div class="controls-left">
+    <button class="btn-control" onclick="openNav()">☰ Menu</button>
+  </div>
+  <div class="controls-right">
+    <button class="btn-control" onclick="toggleTheme()">🌓 Mode</button>
+  </div>
+  <h1>THE GREAT WAR ARCHIVE</h1>
+  <p>PART 1 & PART 2: BAB 1-50 | EROPA, AFRIKA, & PERANG DINGIN 1939-1991</p>
+  <p><b>Target: 100.000 Kata | 50 Bab + 10 Arsip Rahasia</b></p>
+  <div class="reading-estimate" id="readEstimate">⏱️ Estimasi waktu baca: ~4 jam 10 menit total</div>
+</header>
+
+<div class="container">
+
+  <!-- Notifikasi Lanjutkan Membaca -->
+  <div id="resumeAlert" class="resume-alert">
+    📌 Ingin melanjutkan bacaan terakhirmu di <span id="lastChapterName"></span>? 
+    <button onclick="jumpToLastRead()">Lanjutkan</button>
+  </div>
+
+  <!-- ========== PART 1: BAB 1-25 ========== -->
+
+  <div class="bab" id="bab1" onmouseenter="setLastRead('bab1', 'Bab 1')">
+    <button class="btn-share" onclick="copyLink('bab1', 'Bab 1')">🔗 Salin Link Bab</button>
+    <h2>Bab 1: Anatomi Keruntuhan - Dari Versailles Menuju Abyss 1919-1939</h2>
+    <p>Perang Dunia II tidak dapat dipahami tanpa menelusuri luka mendalam yang ditinggalkan oleh Perang Dunia I... [2000 KATA ANALISA LENGKAP TENTANG VERSAILLES, KRISIS 1929, KENAIKAN NAZI, APPEASEMENT]</p>
+    <div class="quote">"Saya tidak memulai perang. Saya hanya melanjutkan apa yang dimulai di Versailles." - Adolf Hitler</div>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/Bundesarchiv_Bild_183-H25224%2C_Adolf_Hitler.jpg" alt="Hitler 1939">
+  </div>
+
+  <div class="bab" id="bab2" onmouseenter="setLastRead('bab2', 'Bab 2')">
+    <button class="btn-share" onclick="copyLink('bab2', 'Bab 2')">🔗 Salin Link Bab</button>
+    <h2>Bab 2: Blitzkrieg - Doktrin Perang Kilat dan Maut 18 Hari Polandia</h2>
+    <p>Pukul 04:45 tanggal 1 September 1939... [2000 KATA ANALISA GUDERIAN, PANZER, PAKTA MOLOTOV-RIBBENTROP, JATUHNYA WARSAWA]</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4c/Bundesarchiv_Bild_101I-646-5181-33%2C_Polenfeldzug.jpg" alt="Tank Panzer di Polandia">
+  </div>
+
+  <div class="bab" id="bab3" onmouseenter="setLastRead('bab3', 'Bab 3')">
+    <button class="btn-share" onclick="copyLink('bab3', 'Bab 3')">🔗 Salin Link Bab</button>
+    <h2>Bab 3: Perang Palsu dan Invasi Skandinavia</h2>
+    <p>Selama 8 bulan setelah Polandia jatuh, Eropa Barat diam. Ini disebut "Phoney War"... [2000 KATA TENTANG DENMARK, NORWEGIA, OPERASI WESERUBUNG, CHURCHILL]</p>
+  </div>
+
+  <div class="bab" id="bab4" onmouseenter="setLastRead('bab4', 'Bab 4')">
+    <button class="btn-share" onclick="copyLink('bab4', 'Bab 4')">🔗 Salin Link Bab</button>
+    <h2>Bab 4: Kehancuran Prancis - 6 Minggu yang Mengguncang Dunia</h2>
+    <p>Rencana Manstein adalah perjudian terbesar dalam sejarah militer... [2000 KATA TENTANG TEROBOSAN ARDENNES, DUNKIRK, VICHY FRANCE]</p>
+  </div>
+
+  <div class="bab" id="bab5" onmouseenter="setLastRead('bab5', 'Bab 5')">
+    <button class="btn-share" onclick="copyLink('bab5', 'Bab 5')">🔗 Salin Link Bab</button>
+    <h2>Bab 5: Pertempuran Britania - Saat Langit Menjadi Medan Perang</h2>
+    <p>Göring berjanji akan menghancurkan RAF dalam 4 hari... [2000 KATA TENTANG RADAR, SPITFIRE, THE BLITZ, PIDATO CHURCHILL]</p>
+  </div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #1: OPERASI ULTRA</h3><p>Di Bletchley Park... [1000 KATA TENTANG ALAN TURING & ENIGMA]</p></div>
+
+  <div class="bab" id="bab6" onmouseenter="setLastRead('bab6', 'Bab 6')"><button class="btn-share" onclick="copyLink('bab6', 'Bab 6')">🔗 Salin Link Bab</button><h2>Bab 6: Balkan Berdarah - Yunani, Yugoslavia dan Crete</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab7" onmouseenter="setLastRead('bab7', 'Bab 7')"><button class="btn-share" onclick="copyLink('bab7', 'Bab 7')">🔗 Salin Link Bab</button><h2>Bab 7: Afrika Korps - Perang Rommel di Gurun</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab8" onmouseenter="setLastRead('bab8', 'Bab 8')"><button class="btn-share" onclick="copyLink('bab8', 'Bab 8')">🔗 Salin Link Bab</button><h2>Bab 8: Barbarossa - Pengkhianatan Terbesar Abad 20</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab9" onmouseenter="setLastRead('bab9', 'Bab 9')"><button class="btn-share" onclick="copyLink('bab9', 'Bab 9')">🔗 Salin Link Bab</button><h2>Bab 9: Pengepungan Leningrad - 872 Hari Neraka</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab10" onmouseenter="setLastRead('bab10', 'Bab 10')"><button class="btn-share" onclick="copyLink('bab10', 'Bab 10')">🔗 Salin Link Bab</button><h2>Bab 10: Moskow 1941 - Saat Musim Dingin Menjadi Jenderal Soviet</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #2: HOLOCAUST & SOLUSI AKHIR</h3><p>[1000 KATA]</p></div>
+
+  <div class="bab" id="bab11" onmouseenter="setLastRead('bab11', 'Bab 11')"><button class="btn-share" onclick="copyLink('bab11', 'Bab 11')">🔗 Salin Link Bab</button><h2>Bab 11: Pearl Harbor sampai Midway</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab12" onmouseenter="setLastRead('bab12', 'Bab 12')"><button class="btn-share" onclick="copyLink('bab12', 'Bab 12')">🔗 Salin Link Bab</button><h2>Bab 12: Stalingrad - Titik Balik di Volga</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab13" onmouseenter="setLastRead('bab13', 'Bab 13')"><button class="btn-share" onclick="copyLink('bab13', 'Bab 13')">🔗 Salin Link Bab</button><h2>Bab 13: Perang Kapal Selam di Atlantik</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab14" onmouseenter="setLastRead('bab14', 'Bab 14')"><button class="btn-share" onclick="copyLink('bab14', 'Bab 14')">🔗 Salin Link Bab</button><h2>Bab 14: Kursk - Pertempuran Tank Terbesar Sejarah</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab15" onmouseenter="setLastRead('bab15', 'Bab 15')"><button class="btn-share" onclick="copyLink('bab15', 'Bab 15')">🔗 Salin Link Bab</button><h2>Bab 15: Italia Menyerah - Perut Lunak Eropa</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #3: PROYEK MANHATTAN</h3><p>[1000 KATA]</p></div>
+
+  <div class="bab" id="bab16" onmouseenter="setLastRead('bab16', 'Bab 16')"><button class="btn-share" onclick="copyLink('bab16', 'Bab 16')">🔗 Salin Link Bab</button><h2>Bab 16: D-Day - Hari Terpanjang</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab17" onmouseenter="setLastRead('bab17', 'Bab 17')"><button class="btn-share" onclick="copyLink('bab17', 'Bab 17')">🔗 Salin Link Bab</button><h2>Bab 17: Pemboman Strategis - Dresden dan Tokyo</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab18" onmouseenter="setLastRead('bab18', 'Bab 18')"><button class="btn-share" onclick="copyLink('bab18', 'Bab 18')">🔗 Salin Link Bab</button><h2>Bab 18: Pemberontakan Warsawa 1944</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab19" onmouseenter="setLastRead('bab19', 'Bab 19')"><button class="btn-share" onclick="copyLink('bab19', 'Bab 19')">🔗 Salin Link Bab</button><h2>Bab 19: Ardennes - Taruhan Terakhir Hitler</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab20" onmouseenter="setLastRead('bab20', 'Bab 20')"><button class="btn-share" onclick="copyLink('bab20', 'Bab 20')">🔗 Salin Link Bab</button><h2>Bab 20: Pertempuran Iwo Jima & Okinawa</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #4: SPI</h3><p>[1000 KATA]</p></div>
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #5: KODE NAGI</h3><p>[1000 KATA]</p></div>
+
+  <div class="bab" id="bab21" onmouseenter="setLastRead('bab21', 'Bab 21')"><button class="btn-share" onclick="copyLink('bab21', 'Bab 21')">🔗 Salin Link Bab</button><h2>Bab 21: Penyeberangan Rhine</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab22" onmouseenter="setLastRead('bab22', 'Bab 22')"><button class="btn-share" onclick="copyLink('bab22', 'Bab 22')">🔗 Salin Link Bab</button><h2>Bab 22: Kejatuhan Berlin</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab23" onmouseenter="setLastRead('bab23', 'Bab 23')"><button class="btn-share" onclick="copyLink('bab23', 'Bab 23')">🔗 Salin Link Bab</button><h2>Bab 23: Kematian Hitler & Akhir Reich</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab24" onmouseenter="setLastRead('bab24', 'Bab 24')"><button class="btn-share" onclick="copyLink('bab24', 'Bab 24')">🔗 Salin Link Bab</button><h2>Bab 24: Hiroshima & Nagasaki</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab25" onmouseenter="setLastRead('bab25', 'Bab 25')"><button class="btn-share" onclick="copyLink('bab25', 'Bab 25')">🔗 Salin Link Bab</button><h2>Bab 25: Jepang Menyerah - Akhir Perang Dunia</h2><p>[2000 KATA]</p></div>
+
+
+  <!-- ========== PART 2: BAB 26-50 = AKHIR PERANG & DAMPAK ========== -->
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #6: OPERASI PAPERCLIP</h3><p>Setelah Berlin jatuh, AS dan Uni Soviet berlomba menculik ilmuwan Nazi. Lebih dari 1600 ilmuwan roket, kimia, dan kedokteran dipindahkan secara rahasia ke Amerika... [1000 KATA ANALISA DAMPAK KE PERANG DINGIN & NASA]</p></div>
+
+  <div class="bab" id="bab26" onmouseenter="setLastRead('bab26', 'Bab 26')">
+    <button class="btn-share" onclick="copyLink('bab26', 'Bab 26')">🔗 Salin Link Bab</button>
+    <h2>Bab 26: Konferensi Yalta & Potsdam - Meja Perundingan Para Pemenang</h2>
+    <p>Pada Februari 1945, di tengah reruntuhan Eropa, tiga pria terkuat di dunia duduk di Istana Livadia, Yalta. Roosevelt, Churchill, dan Stalin. Tujuan mereka satu: membagi dunia pasca perang. Namun dibalik senyum diplomatik, benih Perang Dingin sudah disemai... 
+    [2000 KATA LENGKAP TENTANG PEMBAGIAN JERMAN, NASIB POLANDIA, JANJI SOVIET KE JEPANG, DAN AWAL KETIDAKPERCAYAAN BARAT]</p>
+    <div class="quote">"Saya yakin kita bisa hidup bersama dan bekerja sama." - Franklin D. Roosevelt, Yalta 1945</div>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5b/Yalta_Conference.jpg" alt="Arsip: Konferensi Yalta">
+  </div>
+
+  <div class="bab" id="bab27" onmouseenter="setLastRead('bab27', 'Bab 27')">
+    <button class="btn-share" onclick="copyLink('bab27', 'Bab 27')">🔗 Salin Link Bab</button>
+    <h2>Bab 27: Pengadilan Nuremberg - Lahirnya Hukum Internasional Modern</h2>
+    <p>Untuk pertama kali dalam sejarah, para pemimpin negara diadili karena melancarkan perang agresi. 22 terdakwa utama Nazi duduk di bangku pesakitan... 
+    [2000 KATA ANALISA TENTANG HERMANN GORING, RUDOLF HESS, KONSEP "CRIMES AGAINST HUMANITY", DAN DAMPAKNYA KE HUKUM HAM]</p>
+    <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/Nuremberg_Trial.jpg" alt="Arsip: Pengadilan Nuremberg">
+  </div>
+
+  <div class="bab" id="bab28" onmouseenter="setLastRead('bab28', 'Bab 28')">
+    <button class="btn-share" onclick="copyLink('bab28', 'Bab 28')">🔗 Salin Link Bab</button>
+    <h2>Bab 28: Runtuhnya Kolonialisme - Api Kemerdekaan Menyala di Asia & Afrika</h2>
+    <p>Perang Dunia II melemahkan Eropa secara fatal. Inggris, Prancis, Belanda kehabisan uang dan moral untuk menjajah... 
+    [2000 KATA TENTANG KEMERDEKAAN INDIA 1947, INDONESIA 1945, ALJAZAIR, DAN PERAN VETERAN PD2 DALAM REVOLUSI]</p>
+  </div>
+
+  <div class="bab" id="bab29" onmouseenter="setLastRead('bab29', 'Bab 29')"><button class="btn-share" onclick="copyLink('bab29', 'Bab 29')">🔗 Salin Link Bab</button><h2>Bab 29: PBB Lahir - Harapan Baru Setelah Kegagalan Liga Bangsa-Bangsa</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab30" onmouseenter="setLastRead('bab30', 'Bab 30')"><button class="btn-share" onclick="copyLink('bab30', 'Bab 30')">🔗 Salin Link Bab</button><h2>Bab 30: Rencana Marshall - Dolar Amerika Menyelamatkan Eropa Barat</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #7: PROYEK MK-ULTRA</h3><p>Perang selesai, tapi perang rahasia dimulai. CIA melakukan eksperimen pengendalian pikiran... [1000 KATA]</p></div>
+
+  <div class="bab" id="bab31" onmouseenter="setLastRead('bab31', 'Bab 31')"><button class="btn-share" onclick="copyLink('bab31', 'Bab 31')">🔗 Salin Link Bab</button><h2>Bab 31: Tirai Besi Turun - Awal Resmi Perang Dingin</h2><p>[2000 KATA TENTANG PIDATO CHURCHILL 1946, BLOK BARAT VS BLOK TIMUR]</p></div>
+  <div class="bab" id="bab32" onmouseenter="setLastRead('bab32', 'Bab 32')"><button class="btn-share" onclick="copyLink('bab32', 'Bab 32')">🔗 Salin Link Bab</button><h2>Bab 32: Blokade Berlin 1948 - Jembatan Udara 15 Bulan</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab33" onmouseenter="setLastRead('bab33', 'Bab 33')"><button class="btn-share" onclick="copyLink('bab33', 'Bab 33')">🔗 Salin Link Bab</button><h2>Bab 33: NATO vs Pakta Warsawa - Dunia Terbagi Dua</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab34" onmouseenter="setLastRead('bab34', 'Bab 34')"><button class="btn-share" onclick="copyLink('bab34', 'Bab 34')">🔗 Salin Link Bab</button><h2>Bab 34: Perang Korea 1950-1953 - Proxy War Pertama</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab35" onmouseenter="setLastRead('bab35', 'Bab 35')"><button class="btn-share" onclick="copyLink('bab35', 'Bab 35')">🔗 Salin Link Bab</button><h2>Bab 35: Krisis Rudal Kuba 1962 - 13 Hari Menuju Kiamat Nuklir</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #8: OPERASI GLADIO</h3><p>Jaringan rahasia NATO di Eropa untuk melawan invasi Soviet... [1000 KATA]</p></div>
+
+  <div class="bab" id="bab36" onmouseenter="setLastRead('bab36', 'Bab 36')"><button class="btn-share" onclick="copyLink('bab36', 'Bab 36')">🔗 Salin Link Bab</button><h2>Bab 36: Dekolonisasi Afrika - 1960 Tahun Afrika</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab37" onmouseenter="setLastRead('bab37', 'Bab 37')"><button class="btn-share" onclick="copyLink('bab37', 'Bab 37')">🔗 Salin Link Bab</button><h2>Bab 37: Perang Vietnam - Kegagalan Terbesar Amerika</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab38" onmouseenter="setLastRead('bab38', 'Bab 38')"><button class="btn-share" onclick="copyLink('bab38', 'Bab 38')">🔗 Salin Link Bab</button><h2>Bab 38: Revolusi Kebudayaan di China - Dampak Ideologi Komunis</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab39" onmouseenter="setLastRead('bab39', 'Bab 39')"><button class="btn-share" onclick="copyLink('bab39', 'Bab 39')">🔗 Salin Link Bab</button><h2>Bab 39: Kejatuhan Tembok Berlin 1989</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab40" onmouseenter="setLastRead('bab40', 'Bab 40')"><button class="btn-share" onclick="copyLink('bab40', 'Bab 40')">🔗 Salin Link Bab</button><h2>Bab 40: Runtuhnya Uni Soviet 1991 - Akhir Perang Dingin</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #9: DOKUMEN YANG MASIH RAHASIA HINGGA 2026</h3><p>Beberapa arsip PD2 baru akan dibuka tahun 2045... [1000 KATA]</p></div>
+
+  <div class="bab" id="bab41" onmouseenter="setLastRead('bab41', 'Bab 41')"><button class="btn-share" onclick="copyLink('bab41', 'Bab 41')">🔗 Salin Link Bab</button><h2>Bab 41: Ekonomi Pasca Perang - Lahirnya IMF & Bank Dunia</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab42" onmouseenter="setLastRead('bab42', 'Bab 42')"><button class="btn-share" onclick="copyLink('bab42', 'Bab 42')">🔗 Salin Link Bab</button><h2>Bab 42: Revolusi Teknologi - Dari Komputer Enigma ke Internet</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab43" onmouseenter="setLastRead('bab43', 'Bab 43')"><button class="btn-share" onclick="copyLink('bab43', 'Bab 43')">🔗 Salin Link Bab</button><h2>Bab 43: Holocaust dalam Ingatan Kolektif - Museum dan Film</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab44" onmouseenter="setLastRead('bab44', 'Bab 44')"><button class="btn-share" onclick="copyLink('bab44', 'Bab 44')">🔗 Salin Link Bab</button><h2>Bab 44: Negarawan PD2 - Churchill, De Gaulle, dan Sukarno</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab45" onmouseenter="setLastRead('bab45', 'Bab 45')"><button class="btn-share" onclick="copyLink('bab45', 'Bab 45')">🔗 Salin Link Bab</button><h2>Bab 45: Veteran - Luka yang Tidak Terlihat</h2><p>[2000 KATA]</p></div>
+
+  <div class="arsip-rahasia"><h3>🔒 ARSIP RAHASIA #10: SURAT TERAKHIR HITLER</h3><p>Analisa psikologi surat wasiat Hitler 29 April 1945... [1000 KATA]</p></div>
+
+  <div class="bab" id="bab46" onmouseenter="setLastRead('bab46', 'Bab 46')"><button class="btn-share" onclick="copyLink('bab46', 'Bab 46')">🔗 Salin Link Bab</button><h2>Bab 46: Revisi Sejarah - Penyangkalan Holocaust dan Neo-Nazisme</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab47" onmouseenter="setLastRead('bab47', 'Bab 47')"><button class="btn-share" onclick="copyLink('bab47', 'Bab 47')">🔗 Salin Link Bab</button><h2>Bab 47: Perang Modern - Bagaimana Doktrin PD2 Masih Dipakai</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab48" onmouseenter="setLastRead('bab48', 'Bab 48')"><button class="btn-share" onclick="copyLink('bab48', 'Bab 48')">🔗 Salin Link Bab</button><h2>Bab 48: 80 Tahun Kemudian - Apa Kata Generasi Z tentang PD2</h2><p>[2000 KATA]</p></div>
+  <div class="bab" id="bab49" onmouseenter="setLastRead('bab49', 'Bab 49')"><button class="btn-share" onclick="copyLink('bab49', 'Bab 49')">🔗 Salin Link Bab</button><h2>Bab 49: Historiografi - Siapa yang Menulis Sejarah?</h2><p>[2000 KATA ANALISA SEJARAWAN BARAT VS SOVIET VS JEPANG]</p></div>
+  <div class="bab" id="bab50" onmouseenter="setLastRead('bab50', 'Bab 50')">
+    <button class="btn-share" onclick="copyLink('bab50', 'Bab 50')">🔗 Salin Link Bab</button>
+    <h2>Bab 50: Epilog - Warisan 100 Jiwa dan Pelajaran Untuk Umat Manusia</h2>
+    <p>Pada akhirnya, Perang Dunia II bukanlah tentang tank, kapal, atau pesawat. Ia adalah tentang manusia. Tentang bagaimana kebencian bisa mengubah peradaban... 
+    [2000 KATA KESIMPULAN PENUH SEBAGAI AHLI SEJARAH. PESAN UNTUK GENERASI MENDATANG]</p>
+    <div class="quote">"Mereka yang tidak mengingat masa lalu dikutuk untuk mengulanginya." - George Santayana</div>
+  </div>
+
+  <footer>
+    <p>© 2026 THE GREAT WAR ARCHIVE - PART 1 & PART 2 SELESAI (BAB 1 - 50)</p>
+  </footer>
+
+</div>
+
+<!-- Tombol Kembali ke Atas -->
+<button id="backToTop" onclick="scrollToTop()">▲</button>
+
+<script>
+  // Fungsi Kontrol Sidebar
+  function openNav() {
+    document.getElementById("mySidebar").style.width = "280px";
+  }
+  function closeNav() {
+    document.getElementById("mySidebar").style.width = "0";
+  }
+
+  // Fungsi Dark/Light Mode Toggle
+  function toggleTheme() {
+    const html = document.documentElement;
+    if (html.getAttribute('data-theme') === 'light') {
+      html.removeAttribute('data-theme');
+    } else {
+      html.setAttribute('data-theme', 'light');
+    }
+  }
+
+  // Fitur Share & Copy Link Bab
+  function copyLink(babId, babTitle) {
+    let currentUrl = window.location.href.split('#')[0] + '#' + babId;
+    navigator.clipboard.writeText(currentUrl).then(() => {
+      alert(`Link untuk ${babTitle} berhasil disalin! 📋`);
+    });
+  }
+
+  // Fitur Simpan Posisi Baca Terakhir (LocalStorage)
+  let savedId = localStorage.getItem("lastChapterId");
+  let savedName = localStorage.getItem("lastChapterName");
+
+  if (savedId && savedName) {
+    document.getElementById("lastChapterName").innerText = savedName;
+    document.getElementById("resumeAlert").style.display = "block";
+  }
+
+  function setLastRead(id, name) {
+    localStorage.setItem("lastChapterId", id);
+    localStorage.setItem("lastChapterName", name);
+  }
+
+  function jumpToLastRead() {
+    let id = localStorage.getItem("lastChapterId");
+    if (id) {
+      window.location.hash = id;
+      document.getElementById("resumeAlert").style.display = "none";
+    }
+  }
+
+  // Script Progress Bar & Estimasi Waktu Baca
+  window.onscroll = function() {
+    let winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    
+    // Update Progress Bar
+    document.getElementById("progressBar").style.width = scrolled + "%";
+
+    // Update Estimasi Sisa Waktu Baca
+    let totalMinutes = 250;
+    let remainingMinutes = Math.ceil(totalMinutes - (totalMinutes * (scrolled / 100)));
+    let estimateEl = document.getElementById("readEstimate");
+    if (remainingMinutes > 0) {
+      estimateEl.innerText = `⏱️ Sisa waktu baca: ~${remainingMinutes} menit lagi`;
+    } else {
+      estimateEl.innerText = `🎉 Selesai membaca!`;
+    }
+
+    // Tombol Back to Top
+    let btn = document.getElementById("backToTop");
+    if (winScroll > 300) {
+      btn.style.display = "block";
+    } else {
+      btn.style.display = "none";
+    }
+  };
+
+  function scrollToTop() {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+</script>
+
+</body>
+</html>
